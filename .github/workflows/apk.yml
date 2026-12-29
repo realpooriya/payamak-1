@@ -9,7 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: "8.7" }
-      - run: unzip -q MyMessages.zip
+      - run: unzip -q MyMessages-1.zip
       - run: gradle -p MyMessages assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with: { name: MyMessages-apk, path: MyMessages/app/build/outputs/apk/debug/app-debug.apk }
